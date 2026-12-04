@@ -330,8 +330,8 @@ ModelSet <- R6::R6Class(
         self$`donors` <- `donors`
       }
       if (!is.null(`file_set_type`)) {
-        if (!(`file_set_type` %in% c("decision tree", "logistic regression", "neural network", "random forest", "support vector machine", "variant binding effect"))) {
-          stop(paste("Error! \"", `file_set_type`, "\" cannot be assigned to `file_set_type`. Must be \"decision tree\", \"logistic regression\", \"neural network\", \"random forest\", \"support vector machine\", \"variant binding effect\".", sep = ""))
+        if (!(`file_set_type` %in% c("decision tree", "linear regression", "logistic regression", "Markov model", "neural network", "random forest", "support vector machine", "variant binding effect"))) {
+          stop(paste("Error! \"", `file_set_type`, "\" cannot be assigned to `file_set_type`. Must be \"decision tree\", \"linear regression\", \"logistic regression\", \"Markov model\", \"neural network\", \"random forest\", \"support vector machine\", \"variant binding effect\".", sep = ""))
         }
         if (!(is.character(`file_set_type`) && length(`file_set_type`) == 1)) {
           stop(paste("Error! Invalid data for `file_set_type`. Must be a string:", `file_set_type`))
@@ -773,8 +773,8 @@ ModelSet <- R6::R6Class(
         self$`donors` <- ApiClient$new()$deserializeObj(this_object$`donors`, "set[character]", loadNamespace("igvfclient"))
       }
       if (!is.null(this_object$`file_set_type`)) {
-        if (!is.null(this_object$`file_set_type`) && !(this_object$`file_set_type` %in% c("decision tree", "logistic regression", "neural network", "random forest", "support vector machine", "variant binding effect"))) {
-          stop(paste("Error! \"", this_object$`file_set_type`, "\" cannot be assigned to `file_set_type`. Must be \"decision tree\", \"logistic regression\", \"neural network\", \"random forest\", \"support vector machine\", \"variant binding effect\".", sep = ""))
+        if (!is.null(this_object$`file_set_type`) && !(this_object$`file_set_type` %in% c("decision tree", "linear regression", "logistic regression", "Markov model", "neural network", "random forest", "support vector machine", "variant binding effect"))) {
+          stop(paste("Error! \"", this_object$`file_set_type`, "\" cannot be assigned to `file_set_type`. Must be \"decision tree\", \"linear regression\", \"logistic regression\", \"Markov model\", \"neural network\", \"random forest\", \"support vector machine\", \"variant binding effect\".", sep = ""))
         }
         self$`file_set_type` <- this_object$`file_set_type`
       }
@@ -1310,8 +1310,8 @@ ModelSet <- R6::R6Class(
       self$`dbxrefs` <- ApiClient$new()$deserializeObj(this_object$`dbxrefs`, "set[character]", loadNamespace("igvfclient"))
       self$`samples` <- ApiClient$new()$deserializeObj(this_object$`samples`, "set[character]", loadNamespace("igvfclient"))
       self$`donors` <- ApiClient$new()$deserializeObj(this_object$`donors`, "set[character]", loadNamespace("igvfclient"))
-      if (!is.null(this_object$`file_set_type`) && !(this_object$`file_set_type` %in% c("decision tree", "logistic regression", "neural network", "random forest", "support vector machine", "variant binding effect"))) {
-        stop(paste("Error! \"", this_object$`file_set_type`, "\" cannot be assigned to `file_set_type`. Must be \"decision tree\", \"logistic regression\", \"neural network\", \"random forest\", \"support vector machine\", \"variant binding effect\".", sep = ""))
+      if (!is.null(this_object$`file_set_type`) && !(this_object$`file_set_type` %in% c("decision tree", "linear regression", "logistic regression", "Markov model", "neural network", "random forest", "support vector machine", "variant binding effect"))) {
+        stop(paste("Error! \"", this_object$`file_set_type`, "\" cannot be assigned to `file_set_type`. Must be \"decision tree\", \"linear regression\", \"logistic regression\", \"Markov model\", \"neural network\", \"random forest\", \"support vector machine\", \"variant binding effect\".", sep = ""))
       }
       self$`file_set_type` <- this_object$`file_set_type`
       self$`supersedes` <- ApiClient$new()$deserializeObj(this_object$`supersedes`, "set[character]", loadNamespace("igvfclient"))
