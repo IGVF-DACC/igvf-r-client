@@ -229,8 +229,8 @@ CrisprModification <- R6::R6Class(
         self$`activating_agent_term_name` <- `activating_agent_term_name`
       }
       if (!is.null(`modality`)) {
-        if (!(`modality` %in% c("activation", "base editing", "cutting", "interference", "knockout", "localizing", "prime editing"))) {
-          stop(paste("Error! \"", `modality`, "\" cannot be assigned to `modality`. Must be \"activation\", \"base editing\", \"cutting\", \"interference\", \"knockout\", \"localizing\", \"prime editing\".", sep = ""))
+        if (!(`modality` %in% c("activation", "base editing", "cutting", "interference", "knockout", "localizing", "nicking", "prime editing"))) {
+          stop(paste("Error! \"", `modality`, "\" cannot be assigned to `modality`. Must be \"activation\", \"base editing\", \"cutting\", \"interference\", \"knockout\", \"localizing\", \"nicking\", \"prime editing\".", sep = ""))
         }
         if (!(is.character(`modality`) && length(`modality`) == 1)) {
           stop(paste("Error! Invalid data for `modality`. Must be a string:", `modality`))
@@ -243,8 +243,8 @@ CrisprModification <- R6::R6Class(
         self$`tagged_proteins` <- `tagged_proteins`
       }
       if (!is.null(`cas`)) {
-        if (!(`cas` %in% c("Cas9", "Cas12a", "Cas13", "dCas9", "nCas9", "SpG", "SpRY"))) {
-          stop(paste("Error! \"", `cas`, "\" cannot be assigned to `cas`. Must be \"Cas9\", \"Cas12a\", \"Cas13\", \"dCas9\", \"nCas9\", \"SpG\", \"SpRY\".", sep = ""))
+        if (!(`cas` %in% c("Cas9", "Cas12a", "Cas13", "dCas9", "nCas9", "nSpRY", "SpG", "SpRY"))) {
+          stop(paste("Error! \"", `cas`, "\" cannot be assigned to `cas`. Must be \"Cas9\", \"Cas12a\", \"Cas13\", \"dCas9\", \"nCas9\", \"nSpRY\", \"SpG\", \"SpRY\".", sep = ""))
         }
         if (!(is.character(`cas`) && length(`cas`) == 1)) {
           stop(paste("Error! Invalid data for `cas`. Must be a string:", `cas`))
@@ -493,8 +493,8 @@ CrisprModification <- R6::R6Class(
         self$`activating_agent_term_name` <- this_object$`activating_agent_term_name`
       }
       if (!is.null(this_object$`modality`)) {
-        if (!is.null(this_object$`modality`) && !(this_object$`modality` %in% c("activation", "base editing", "cutting", "interference", "knockout", "localizing", "prime editing"))) {
-          stop(paste("Error! \"", this_object$`modality`, "\" cannot be assigned to `modality`. Must be \"activation\", \"base editing\", \"cutting\", \"interference\", \"knockout\", \"localizing\", \"prime editing\".", sep = ""))
+        if (!is.null(this_object$`modality`) && !(this_object$`modality` %in% c("activation", "base editing", "cutting", "interference", "knockout", "localizing", "nicking", "prime editing"))) {
+          stop(paste("Error! \"", this_object$`modality`, "\" cannot be assigned to `modality`. Must be \"activation\", \"base editing\", \"cutting\", \"interference\", \"knockout\", \"localizing\", \"nicking\", \"prime editing\".", sep = ""))
         }
         self$`modality` <- this_object$`modality`
       }
@@ -502,8 +502,8 @@ CrisprModification <- R6::R6Class(
         self$`tagged_proteins` <- ApiClient$new()$deserializeObj(this_object$`tagged_proteins`, "set[character]", loadNamespace("igvfclient"))
       }
       if (!is.null(this_object$`cas`)) {
-        if (!is.null(this_object$`cas`) && !(this_object$`cas` %in% c("Cas9", "Cas12a", "Cas13", "dCas9", "nCas9", "SpG", "SpRY"))) {
-          stop(paste("Error! \"", this_object$`cas`, "\" cannot be assigned to `cas`. Must be \"Cas9\", \"Cas12a\", \"Cas13\", \"dCas9\", \"nCas9\", \"SpG\", \"SpRY\".", sep = ""))
+        if (!is.null(this_object$`cas`) && !(this_object$`cas` %in% c("Cas9", "Cas12a", "Cas13", "dCas9", "nCas9", "nSpRY", "SpG", "SpRY"))) {
+          stop(paste("Error! \"", this_object$`cas`, "\" cannot be assigned to `cas`. Must be \"Cas9\", \"Cas12a\", \"Cas13\", \"dCas9\", \"nCas9\", \"nSpRY\", \"SpG\", \"SpRY\".", sep = ""))
         }
         self$`cas` <- this_object$`cas`
       }
@@ -811,13 +811,13 @@ CrisprModification <- R6::R6Class(
       self$`activated` <- this_object$`activated`
       self$`activating_agent_term_id` <- this_object$`activating_agent_term_id`
       self$`activating_agent_term_name` <- this_object$`activating_agent_term_name`
-      if (!is.null(this_object$`modality`) && !(this_object$`modality` %in% c("activation", "base editing", "cutting", "interference", "knockout", "localizing", "prime editing"))) {
-        stop(paste("Error! \"", this_object$`modality`, "\" cannot be assigned to `modality`. Must be \"activation\", \"base editing\", \"cutting\", \"interference\", \"knockout\", \"localizing\", \"prime editing\".", sep = ""))
+      if (!is.null(this_object$`modality`) && !(this_object$`modality` %in% c("activation", "base editing", "cutting", "interference", "knockout", "localizing", "nicking", "prime editing"))) {
+        stop(paste("Error! \"", this_object$`modality`, "\" cannot be assigned to `modality`. Must be \"activation\", \"base editing\", \"cutting\", \"interference\", \"knockout\", \"localizing\", \"nicking\", \"prime editing\".", sep = ""))
       }
       self$`modality` <- this_object$`modality`
       self$`tagged_proteins` <- ApiClient$new()$deserializeObj(this_object$`tagged_proteins`, "set[character]", loadNamespace("igvfclient"))
-      if (!is.null(this_object$`cas`) && !(this_object$`cas` %in% c("Cas9", "Cas12a", "Cas13", "dCas9", "nCas9", "SpG", "SpRY"))) {
-        stop(paste("Error! \"", this_object$`cas`, "\" cannot be assigned to `cas`. Must be \"Cas9\", \"Cas12a\", \"Cas13\", \"dCas9\", \"nCas9\", \"SpG\", \"SpRY\".", sep = ""))
+      if (!is.null(this_object$`cas`) && !(this_object$`cas` %in% c("Cas9", "Cas12a", "Cas13", "dCas9", "nCas9", "nSpRY", "SpG", "SpRY"))) {
+        stop(paste("Error! \"", this_object$`cas`, "\" cannot be assigned to `cas`. Must be \"Cas9\", \"Cas12a\", \"Cas13\", \"dCas9\", \"nCas9\", \"nSpRY\", \"SpG\", \"SpRY\".", sep = ""))
       }
       self$`cas` <- this_object$`cas`
       if (!is.null(this_object$`fused_domain`) && !(this_object$`fused_domain` %in% c("2xVP64", "2xVP64-2A-Puro", "2xVP64-2A-Thy1.1", "3xVP64", "ABE8e", "ABE8.20", "ANTI-FLAG", "BE4", "BE4max", "eA3A", "eA3A-T31A", "eA3A-T44D-S45A", "evoCDA", "KOX1-KRAB", "M-MLV RT (PE2)", "PEmax-La", "p300", "p300-2A-PuroR", "TdCBE", "TdCGBE", "TdDE", "Tet1", "VPH", "VP64", "VP64-p65-Rta (VPR)", "ZIM3-KRAB", "ZNF563KRAB"))) {

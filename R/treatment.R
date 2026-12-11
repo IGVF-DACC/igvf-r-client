@@ -232,8 +232,8 @@ Treatment <- R6::R6Class(
         self$`amount` <- `amount`
       }
       if (!is.null(`amount_units`)) {
-        if (!(`amount_units` %in% c("mg/kg", "mg/mL", "mM", "ng/mL", "nM", "percent", "μg/kg", "μg/kg", "μg/mL", "μM", "kpa"))) {
-          stop(paste("Error! \"", `amount_units`, "\" cannot be assigned to `amount_units`. Must be \"mg/kg\", \"mg/mL\", \"mM\", \"ng/mL\", \"nM\", \"percent\", \"μg/kg\", \"μg/kg\", \"μg/mL\", \"μM\", \"kpa\".", sep = ""))
+        if (!(`amount_units` %in% c("mg/kg", "mg/mL", "mM", "ng/mL", "nM", "percent", "μg/kg", "μg/kg", "μg/mL", "μM", "kpa", "μL", "U/mL"))) {
+          stop(paste("Error! \"", `amount_units`, "\" cannot be assigned to `amount_units`. Must be \"mg/kg\", \"mg/mL\", \"mM\", \"ng/mL\", \"nM\", \"percent\", \"μg/kg\", \"μg/kg\", \"μg/mL\", \"μM\", \"kpa\", \"μL\", \"U/mL\".", sep = ""))
         }
         if (!(is.character(`amount_units`) && length(`amount_units`) == 1)) {
           stop(paste("Error! Invalid data for `amount_units`. Must be a string:", `amount_units`))
@@ -289,8 +289,8 @@ Treatment <- R6::R6Class(
         self$`temperature_units` <- `temperature_units`
       }
       if (!is.null(`treatment_type`)) {
-        if (!(`treatment_type` %in% c("chemical", "protein", "diet"))) {
-          stop(paste("Error! \"", `treatment_type`, "\" cannot be assigned to `treatment_type`. Must be \"chemical\", \"protein\", \"diet\".", sep = ""))
+        if (!(`treatment_type` %in% c("chemical", "environmental", "protein", "diet"))) {
+          stop(paste("Error! \"", `treatment_type`, "\" cannot be assigned to `treatment_type`. Must be \"chemical\", \"environmental\", \"protein\", \"diet\".", sep = ""))
         }
         if (!(is.character(`treatment_type`) && length(`treatment_type`) == 1)) {
           stop(paste("Error! Invalid data for `treatment_type`. Must be a string:", `treatment_type`))
@@ -557,8 +557,8 @@ Treatment <- R6::R6Class(
         self$`amount` <- this_object$`amount`
       }
       if (!is.null(this_object$`amount_units`)) {
-        if (!is.null(this_object$`amount_units`) && !(this_object$`amount_units` %in% c("mg/kg", "mg/mL", "mM", "ng/mL", "nM", "percent", "μg/kg", "μg/kg", "μg/mL", "μM", "kpa"))) {
-          stop(paste("Error! \"", this_object$`amount_units`, "\" cannot be assigned to `amount_units`. Must be \"mg/kg\", \"mg/mL\", \"mM\", \"ng/mL\", \"nM\", \"percent\", \"μg/kg\", \"μg/kg\", \"μg/mL\", \"μM\", \"kpa\".", sep = ""))
+        if (!is.null(this_object$`amount_units`) && !(this_object$`amount_units` %in% c("mg/kg", "mg/mL", "mM", "ng/mL", "nM", "percent", "μg/kg", "μg/kg", "μg/mL", "μM", "kpa", "μL", "U/mL"))) {
+          stop(paste("Error! \"", this_object$`amount_units`, "\" cannot be assigned to `amount_units`. Must be \"mg/kg\", \"mg/mL\", \"mM\", \"ng/mL\", \"nM\", \"percent\", \"μg/kg\", \"μg/kg\", \"μg/mL\", \"μM\", \"kpa\", \"μL\", \"U/mL\".", sep = ""))
         }
         self$`amount_units` <- this_object$`amount_units`
       }
@@ -599,8 +599,8 @@ Treatment <- R6::R6Class(
         self$`temperature_units` <- this_object$`temperature_units`
       }
       if (!is.null(this_object$`treatment_type`)) {
-        if (!is.null(this_object$`treatment_type`) && !(this_object$`treatment_type` %in% c("chemical", "protein", "diet"))) {
-          stop(paste("Error! \"", this_object$`treatment_type`, "\" cannot be assigned to `treatment_type`. Must be \"chemical\", \"protein\", \"diet\".", sep = ""))
+        if (!is.null(this_object$`treatment_type`) && !(this_object$`treatment_type` %in% c("chemical", "environmental", "protein", "diet"))) {
+          stop(paste("Error! \"", this_object$`treatment_type`, "\" cannot be assigned to `treatment_type`. Must be \"chemical\", \"environmental\", \"protein\", \"diet\".", sep = ""))
         }
         self$`treatment_type` <- this_object$`treatment_type`
       }
@@ -951,8 +951,8 @@ Treatment <- R6::R6Class(
       self$`submitter_comment` <- this_object$`submitter_comment`
       self$`description` <- this_object$`description`
       self$`amount` <- this_object$`amount`
-      if (!is.null(this_object$`amount_units`) && !(this_object$`amount_units` %in% c("mg/kg", "mg/mL", "mM", "ng/mL", "nM", "percent", "μg/kg", "μg/kg", "μg/mL", "μM", "kpa"))) {
-        stop(paste("Error! \"", this_object$`amount_units`, "\" cannot be assigned to `amount_units`. Must be \"mg/kg\", \"mg/mL\", \"mM\", \"ng/mL\", \"nM\", \"percent\", \"μg/kg\", \"μg/kg\", \"μg/mL\", \"μM\", \"kpa\".", sep = ""))
+      if (!is.null(this_object$`amount_units`) && !(this_object$`amount_units` %in% c("mg/kg", "mg/mL", "mM", "ng/mL", "nM", "percent", "μg/kg", "μg/kg", "μg/mL", "μM", "kpa", "μL", "U/mL"))) {
+        stop(paste("Error! \"", this_object$`amount_units`, "\" cannot be assigned to `amount_units`. Must be \"mg/kg\", \"mg/mL\", \"mM\", \"ng/mL\", \"nM\", \"percent\", \"μg/kg\", \"μg/kg\", \"μg/mL\", \"μM\", \"kpa\", \"μL\", \"U/mL\".", sep = ""))
       }
       self$`amount_units` <- this_object$`amount_units`
       self$`duration` <- this_object$`duration`
@@ -975,8 +975,8 @@ Treatment <- R6::R6Class(
         stop(paste("Error! \"", this_object$`temperature_units`, "\" cannot be assigned to `temperature_units`. Must be \"Celsius\".", sep = ""))
       }
       self$`temperature_units` <- this_object$`temperature_units`
-      if (!is.null(this_object$`treatment_type`) && !(this_object$`treatment_type` %in% c("chemical", "protein", "diet"))) {
-        stop(paste("Error! \"", this_object$`treatment_type`, "\" cannot be assigned to `treatment_type`. Must be \"chemical\", \"protein\", \"diet\".", sep = ""))
+      if (!is.null(this_object$`treatment_type`) && !(this_object$`treatment_type` %in% c("chemical", "environmental", "protein", "diet"))) {
+        stop(paste("Error! \"", this_object$`treatment_type`, "\" cannot be assigned to `treatment_type`. Must be \"chemical\", \"environmental\", \"protein\", \"diet\".", sep = ""))
       }
       self$`treatment_type` <- this_object$`treatment_type`
       self$`treatment_term_id` <- this_object$`treatment_term_id`
@@ -1043,7 +1043,7 @@ Treatment <- R6::R6Class(
         return(FALSE)
       }
 
-      if (!str_detect(self$`treatment_term_id`, "^((CHEBI:[0-9]{1,7})|(UniProtKB:[A-Z0-9]{6})|(NTR:[0-9]{2,8})|(NCIT:C[0-9]{2,8}))$")) {
+      if (!str_detect(self$`treatment_term_id`, "^((CHEBI:[0-9]{1,7})|(UniProtKB:[A-Z0-9]{6})|(NTR:[0-9]{2,8})|(NCIT:C[0-9]{2,8}|XCO:[0-9]{2,8}))$")) {
         return(FALSE)
       }
 
@@ -1086,8 +1086,8 @@ Treatment <- R6::R6Class(
         invalid_fields["description"] <- "Invalid value for `description`, must conform to the pattern ^(\\S+(\\s|\\S)*\\S+|\\S)$."
       }
 
-      if (!str_detect(self$`treatment_term_id`, "^((CHEBI:[0-9]{1,7})|(UniProtKB:[A-Z0-9]{6})|(NTR:[0-9]{2,8})|(NCIT:C[0-9]{2,8}))$")) {
-        invalid_fields["treatment_term_id"] <- "Invalid value for `treatment_term_id`, must conform to the pattern ^((CHEBI:[0-9]{1,7})|(UniProtKB:[A-Z0-9]{6})|(NTR:[0-9]{2,8})|(NCIT:C[0-9]{2,8}))$."
+      if (!str_detect(self$`treatment_term_id`, "^((CHEBI:[0-9]{1,7})|(UniProtKB:[A-Z0-9]{6})|(NTR:[0-9]{2,8})|(NCIT:C[0-9]{2,8}|XCO:[0-9]{2,8}))$")) {
+        invalid_fields["treatment_term_id"] <- "Invalid value for `treatment_term_id`, must conform to the pattern ^((CHEBI:[0-9]{1,7})|(UniProtKB:[A-Z0-9]{6})|(NTR:[0-9]{2,8})|(NCIT:C[0-9]{2,8}|XCO:[0-9]{2,8}))$."
       }
 
 
